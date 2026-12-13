@@ -6,17 +6,17 @@ from src.pca import do_pca
 K= 50
 
 def normalize(x):
-    return x / np.linalg.norm(x, axis=1, keedims=True)
+    return x / np.linalg.norm(x, axis=1, keepdims=True)
 
 def residual(y, A):
-    beta, = np.linalg.pinv(A) @ y
+    beta = np.linalg.pinv(A) @ y
     return np.linalg.norm(y - A @ beta)
 
 def project(x, pca):
-    return (x - pca.mean) @ pca.components_[:K].T
+    return (x - pca.mean_) @ pca.components_[:K].T
 
 def pca_error(x, pca):
-    rebuilt = pca.mean + project(x, pca) @ pca.components_[:K]
+    rebuilt = pca.mean_ + project(x, pca) @ pca.components_[:K]
     return np.linalg.norm(x - rebuilt, axis=1)
 
 def identify(z, z_train, y_train, people):

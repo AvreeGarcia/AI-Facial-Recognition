@@ -59,10 +59,10 @@ def face_recognition(A_train, data, pca):
 def face_identification(A_train, data, pca):
     print("\nTesting face identification...")
     test_identification(A_train, data, pca)
+    
 # main()
 # 
 # Main driver of the program.
-# TODO: ADD CLASSIFICATION SECTION
 def main():
     os.makedirs("results", exist_ok=True)
 
@@ -89,7 +89,7 @@ def main():
     A_train = normalize(data["X_train"])
     train_pca = do_pca(A_train)
 
-    face_recognition(A_train, data, train_pca, np.unique(data["y_train"]))
+    face_recognition(A_train, data, train_pca)
     face_identification(A_train, data, train_pca)
 
 if __name__ == "__main__":
