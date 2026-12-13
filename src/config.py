@@ -1,5 +1,5 @@
 DATASET_PATH = "dataset"
-
+NON_FACE_PATH = "non_faces"
 
 IMAGE_WIDTH = 92
 IMAGE_HEIGHT = 112

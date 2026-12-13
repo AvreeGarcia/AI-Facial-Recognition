@@ -5,6 +5,7 @@ from PIL import Image
 
 from src.config import (
     DATASET_PATH,
+    NON_FACE_PATH,
     IMAGE_WIDTH,
     IMAGE_HEIGHT,
     NUM_SUBJECTS,
@@ -42,3 +43,20 @@ def load_dataset(dataset_path=DATASET_PATH):
     print(f"Dataset shape: {X.shape}")
 
     return X, y
+
+def load_non_faces(non_faces_path=NON_FACE_PATH):
+    names = []
+    images = []
+
+    for name in os.listdir(non_faces_path):
+        image_path = os.path.join(non_faces_path, name)
+        image = Image.open(image_path).convert("L")
+        image = image.resize((IMAGE_WIDTH, IMAGE_HEIGHT))
+
+        images.append(np.array(image).flatten())
+        names.append(name)
+
+    print(f"Loaded {len(images)} non-face images")
+
+    return names, np.array(images)
+
