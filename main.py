@@ -1,9 +1,21 @@
 
 import os
+import numpy as np
 
-from src.data_loader import load_dataset
+from src.data_loader import load_dataset, load_non_faces
 from src.data_split import split_dataset, save_split_notes
 from src.config import DATASET_PATH
+
+from src.classification import (
+    normalize,
+    project,
+    pca_error,
+    identify,
+    face_threshold,
+    test_faces,
+    test_non_faces,
+    test_identification
+)
 
 from src.pca import (
     do_pca,
@@ -31,6 +43,22 @@ def dim_red(X, pca):
     print("\nMeasuring reconstruction error...")
     measure_reconstruction_error(pca, X)
 
+
+#Face recognition uses linear regression for classification
+def face_recognition(A_train, data, pca):
+    print("\nComputing face threshold...")
+    threshold = face_threshold(A_train, data["y_train"])
+    print(f"Face threshold: {threshold}")
+
+    print("\nTesting face recognition...")
+    test_faces(data, pca, threshold)
+
+    print("\nTesting non-face recognition...")
+    test_non_faces(pca, threshold)
+
+def face_identification(A_train, data, pca):
+    print("\nTesting face identification...")
+    test_identification(A_train, data, pca)
 # main()
 # 
 # Main driver of the program.
@@ -56,8 +84,13 @@ def main():
     save_split_notes(data, y, "results/experiment_notes.txt")
 
     dim_red(X, pca)
-    # classification() TODO
+    
+    # classification() 
+    A_train = normalize(data["X_train"])
+    train_pca = do_pca(A_train)
 
+    face_recognition(A_train, data, train_pca, np.unique(data["y_train"]))
+    face_identification(A_train, data, train_pca)
 
 if __name__ == "__main__":
     main()
