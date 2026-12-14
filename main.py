@@ -1,17 +1,13 @@
 
 import os
-import numpy as np
 
-from src.data_loader import load_dataset, load_non_faces
+from src.data_loader import load_dataset
 from src.data_split import split_dataset, save_split_notes
 from src.config import DATASET_PATH
 
 from src.classification import (
     face_recognition_error_histogram,
     normalize,
-    project,
-    pca_error,
-    identify,
     face_threshold,
     test_faces,
     test_non_faces,
