@@ -7,6 +7,7 @@ from src.data_split import split_dataset, save_split_notes
 from src.config import DATASET_PATH
 
 from src.classification import (
+    face_recognition_error_histogram,
     normalize,
     project,
     pca_error,
@@ -14,7 +15,9 @@ from src.classification import (
     face_threshold,
     test_faces,
     test_non_faces,
-    test_identification
+    test_identification,
+    show_non_faces,
+    show_wrong_identification
 )
 
 from src.pca import (
@@ -44,21 +47,24 @@ def dim_red(X, pca):
     measure_reconstruction_error(pca, X)
 
 
-#Face recognition uses linear regression for classification
 def face_recognition(A_train, data, pca):
     print("\nComputing face threshold...")
     threshold = face_threshold(A_train, data["y_train"])
-    print(f"Face threshold: {threshold}")
+    print(f"Face threshold: {threshold:.3f}")
 
     print("\nTesting face recognition...")
-    test_faces(data, pca, threshold)
+    face_errors = test_faces(data, pca, threshold)
 
     print("\nTesting non-face recognition...")
-    test_non_faces(pca, threshold)
+    non_face_errors = test_non_faces(pca, threshold)
+    
+    face_recognition_error_histogram(face_errors, non_face_errors, threshold)
+    show_non_faces(non_face_errors, threshold)
 
 def face_identification(A_train, data, pca):
     print("\nTesting face identification...")
     test_identification(A_train, data, pca)
+    show_wrong_identification(A_train, data, pca)
     
 # main()
 # 
